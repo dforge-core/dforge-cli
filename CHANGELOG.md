@@ -10,6 +10,31 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.50] — 2026-11-27
+
+`cli-v0.2.50`. The `admin` and `metadata` system modules are unchanged (**1.39.0**, **1.21.1**).
+
+### Added
+
+- **Color rules on a kanban, a gallery and a file library (#1769):** `viewConfig.colorRules` there is checked at pack and
+  install as on a grid and a list; a library rule needs `wholeRow: true`.
+- **Kanban `viewConfig` `groupByOptions` and `laneTotals` (#1728):** checked at install against the entity's columns.
+- **Entity `color`:** a hex colour for an entity's references and list rows.
+
+### Changed
+
+- **`module validate` checks `"$name.column"` in a module test (#1779):** a name no step or given block has given, a
+  record where a column is wanted, and a column the entity lacks are reported before the run; the run's own message names
+  the missing record or column instead of blaming `$as`.
+- **Install refuses wrong `colorRules` and `viewConfig` keys, as pack does (#1787).**
+- **A package file with a value of the wrong type** (an entity colour written as a number) **is refused with a message, not
+  HTTP 500 (#1780).**
+
+### Fixed
+
+- A checkbox column added by an extension of another module's entity gets its default (`false`) on old rows and on rows the
+  host module inserts (#1578).
+
 ## [0.2.49] — 2026-11-24
 
 `cli-v0.2.49`. The `admin` system module is unchanged (**1.39.0**); `metadata` is **1.21.1** (the `checklist` set field type).
