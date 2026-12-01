@@ -10,6 +10,28 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.51] — 2026-12-01
+
+`cli-v0.2.51`. The `admin` system module is **1.40.2** (was 1.39.0); `metadata` is unchanged (**1.21.1**).
+
+### Added
+
+- **A module ships its default dashboard (`ui/dashboards.json`):** at most 10 tiles of `kpi`, `chart`, `pivot`, `markdown` and
+  `section-header` on the 12-column grid. Pack and install check the file's shape and the entities its tiles name; install
+  replaces the module's default tiles and never touches a user's own copy. A file that declares no tiles is accepted.
+
+### Changed
+
+- **A text too long for its column names the field (#1810):** a DSL `insert()` / `update()` or a record write that exceeds
+  a `varchar(n)` limit now fails with `VALUE_TOO_LONG` («'Code' can hold at most 10 characters.», in en, de and uk) instead of
+  the database's own message.
+
+### Fixed
+
+- **`module test` shows the error of the step that failed (#1763):** when a step fails and no `error` or `refused`
+  expects it, the test fails with `A step failed with CODE: message` before any `count` or `record` check reads the data,
+  instead of a check failing on what the skipped steps left. `error` and `refused` are checked first.
+
 ## [0.2.50] — 2026-11-27
 
 `cli-v0.2.50`. The `admin` and `metadata` system modules are unchanged (**1.39.0**, **1.21.1**).
