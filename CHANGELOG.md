@@ -10,6 +10,31 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.52] — 2026-12-06
+
+`cli-v0.2.52`. The `admin` system module is unchanged (**1.40.2**), as is `metadata` (**1.21.1**).
+
+### Added
+
+- **`module pack` / `module validate` warn about a poor module page (#1759):** a module whose page would show too little is
+  named in the warnings.
+- **`module pack` / `module validate` warn about an untranslated description (#1832):** a view, action, report, setting or
+  register whose `desc` is missing or empty in a declared locale is reported with the file and key.
+- **A script stores a `printPdf()` file on a record:** `insert()` / `update()` take the result for a file or image column.
+
+### Changed
+
+- **A roll-up over a set named as `module.entity`, or over a hyphenated module, installs or is refused consistently (#1734).**
+- **A date, time or timestamp default is seeded as the wall clock, not as a UTC date (#1137).**
+- **A datetime parameter's formula default and its `now()` / `today` bounds use the viewer's clock, not UTC (#1766).**
+- **A balance register whose state table is not unique over the dimensions is refused at install (#1739).**
+- **An installed module shows its README in the interface language (#1773).**
+
+### Fixed
+
+- The "Unsubscribe" link of a notification email opens the page instead of a 404 (#1820).
+- Two sets over one entity each list their own rows on a card.
+
 ## [0.2.51] — 2026-12-01
 
 `cli-v0.2.51`. The `admin` system module is **1.40.2** (was 1.39.0); `metadata` is unchanged (**1.21.1**).
