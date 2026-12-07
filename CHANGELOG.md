@@ -10,6 +10,24 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.53] — 2026-12-07
+
+`cli-v0.2.53`. The `admin` system module is **1.40.3** (was 1.40.2); `metadata` is unchanged (**1.21.1**).
+
+### Added
+
+- **`touched('entity')` in actions and function libraries (#664):** after a raw `query()` / `callProc()` write it names the entity
+  that changed, so open grids and cards refresh at commit. A module that calls it needs this CLI: an earlier one fails
+  `module validate` and `module pack` with "'touched' is not defined".
+- **`select()` reads aggregates, `groupBy` and `having` (#664):** `'count(*) as n'`, `sum`, `avg`, `min`, `max` and
+  `count(distinct …)`; `query.run` takes `having`, `limit` and `count_distinct`.
+
+### Fixed
+
+- **`ua-accounting` 0.1.6:** the posting actions failed with "relation does not exist" because `query()` named tables
+  `ua_accounting.<table>`, while the schema is `ua-accounting` (#664).
+- The live event stream is gated by the user's Select rights and recovers after a lost connection (#1432).
+
 ## [0.2.52] — 2026-12-06
 
 `cli-v0.2.52`. The `admin` system module is unchanged (**1.40.2**), as is `metadata` (**1.21.1**).
