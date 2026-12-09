@@ -10,6 +10,33 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.54] — 2026-12-09
+
+`cli-v0.2.54`. The `admin` system module is **1.41.0** (was 1.40.3); `metadata` is unchanged (**1.21.1**).
+
+### Added
+
+- **Flow diagrams and committed module pictures:** `module diagram` draws a diagram file of `kind: "flow"` (lanes of steps, links, boxes
+  below) into `assets/<code>.svg`, once per supported locale, and `--check` fails when a committed picture is out of date with its
+  source; `--list` and `--stdout` serve editors. `module pack` ships the committed pictures and never draws them. The marketplace shows
+  the data model in a tab of its own.
+- **A formula column can take its dropdown options from a column domain:** `domain` on an `F` column gives it the domain's control,
+  option list and option translations, and it stays computed. It needs a non-blank `formula`; `domain` on `R`, `S`, `Q`, `G`, `A` or
+  `L` is still refused.
+- **A print template's title can be translated:** `print_templates.<code>.label` in `translations/<locale>.json` is stored at install and
+  `print.getTemplates` returns it in the reader's language (`"dForge".print_template.res_id`, admin 1.41.0).
+- **The Features tab of a module page** describes views, prints, actions, roles, jobs, settings and numbering instead of listing codes.
+
+### Fixed
+
+- A column path ending on a reference (`contract.contract_type`) reads the referenced entity's display text instead of coming back
+  empty (candy #114).
+- A formula column that reads a setting has its value on the server, in every read path (#1742).
+- A timestamp read by a DSL script no longer depends on the server's time zone (#1722).
+- A posting from lines records the state row's key in the journal; a `totals` cache row holds 0, not NULL, on the side nothing moved
+  through (rebuild with `dforge register rebuild-totals` before making a cache column NOT NULL); seed data fills a `time` column.
+- A repeated Stripe event with a fine-grained period end no longer adds a billing history row.
+
 ## [0.2.53] — 2026-12-07
 
 `cli-v0.2.53`. The `admin` system module is **1.40.3** (was 1.40.2); `metadata` is unchanged (**1.21.1**).
