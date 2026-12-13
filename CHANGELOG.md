@@ -10,6 +10,29 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.55] — 2026-12-11
+
+`cli-v0.2.55`. The `admin` system module is **1.42.0** (was 1.41.0); `metadata` is **1.22.0** (was 1.21.1).
+
+### Added
+
+- **A successful action run is logged in the history of the record it ran on** ("ran *module.action*", by whom and when), beside the
+  changes the action made to the record's own fields. A batch run and a run queued to the background are logged too; a run that fails
+  or rolls back logs nothing. An action that is housekeeping sets `"logHistory": false` in `ui/actions.json` (`action.log_history`,
+  metadata 1.22.0; `audit.change_log.action_cd`, admin 1.42.0).
+- **The module's own name and descriptions can be translated:** a `module` block (`displayName`, `description`, `shortDescription`) in
+  `translations/<locale>.json` is shown wherever an installed module is listed and on the marketplace, in the reader's language. A
+  translation file that holds only the `module` block names the module and does not declare a language. `module pack` and
+  `module validate` warn when a declared language lacks one of them.
+- **`module validate` and `module pack` check `ui/dashboards.json`** the way install does: tile count, type, grid bounds (`h` ≤ 24,
+  `y + h` ≤ 240), overlap, `config` shape and text values. A markdown tile with a non-text `body`, or a language map in a
+  section-header, is refused at pack instead of installing a module folder that opens as a 500 (#1821, #1825).
+
+### Changed
+
+- The default marketplace URL is `http://_.localhost:5180` (was `http://localhost:5003`); `DFORGE_MARKETPLACE_URL` still overrides it.
+- NuGet packages updated within their current major versions; `System.Formats.Cbor` 10.0.16 (a vulnerability fix).
+
 ## [0.2.54] — 2026-12-09
 
 `cli-v0.2.54`. The `admin` system module is **1.41.0** (was 1.40.3); `metadata` is unchanged (**1.21.1**).
