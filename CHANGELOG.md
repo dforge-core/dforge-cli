@@ -10,6 +10,24 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.56] — 2026-12-13
+
+`cli-v0.2.56`. The `admin` system module is **1.43.0** (was 1.42.0); `metadata` is unchanged at 1.22.0.
+
+### Added
+
+- **`before_insert` / `before_update` triggers** (`logic/triggers.json`): the trigger's action runs ahead of `data.insert` / `data.update`,
+  and what it assigns with `[field] = value` becomes part of the stored row, so a `check` constraint or `NOT NULL` sees it; `error()`
+  refuses the write. Synchronous only (`async: true` is refused). A DSL `insert()` / `update()` and an import do not run them (#1909).
+- **DSL `attachFile(fileValue, fileName?)`**: attaches a file a record holds to `sendEmail()`; `module pack` and `module validate` know it.
+
+### Changed
+
+- `module pack` and install refuse a before trigger whose action has no compiled code (pack: a blank script), instead of installing a
+  trigger that would refuse every write of the entity.
+- **Event names are case-sensitive** for triggers and webhooks: `"Insert"` or `"Before_Update"` used to pass validation and never fire,
+  and is now refused. A module that ships such a name fails to pack and install until it is corrected.
+
 ## [0.2.55] — 2026-12-11
 
 `cli-v0.2.55`. The `admin` system module is **1.42.0** (was 1.41.0); `metadata` is **1.22.0** (was 1.21.1).

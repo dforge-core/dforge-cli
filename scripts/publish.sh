@@ -7,7 +7,7 @@
 #   3. If --version: bump all 7 package.json `version` fields + the wrapper's
 #      optionalDependencies block to the new version
 #   4. Show version table and verify all match *
-#   5. Check npm login (skipped for --dry-run) *
+#   5. Check npm login, running `npm login` if needed (skipped for --dry-run) — done FIRST, before fetch *
 #   6. Dry-run pnpm publish *
 #   7. If not --dry-run and not --yes: prompt for confirmation, then publish
 #   8. Post-publish verify against the registry
@@ -206,6 +206,22 @@ if [ -n "$NEW_VERSION" ] && [ "$PROMOTE_ONLY" -eq 0 ]; then
 	fi
 fi
 
+# ── 0b0. npm auth — before anything slow or stateful ─────────────────
+# Done up front so a missing login never costs a binary download (or a
+# version bump) before failing. If not logged in, run `npm login`
+# interactively. Skipped for dry-run, and in CI where the publish runs under a
+# Trusted Publisher OIDC token with no user identity (`npm whoami` is empty
+# even though publishing works).
+if [ "$DRY_RUN" -eq 0 ] && [ -z "${CI:-}" ]; then
+	section "npm auth"
+	if ! WHO=$(npm whoami 2>/dev/null); then
+		echo "  ${C_DIM}not logged in — running npm login${C_OFF}"
+		npm login || fail "npm login failed"
+		WHO=$(npm whoami 2>/dev/null) || fail "still not logged in after npm login"
+	fi
+	ok "logged in as $WHO"
+fi
+
 # ── 0b. Promote-only short-circuit: change the dist-tag pointer, exit ────
 # npm dist-tag uses a normal user/automation token (not Trusted Publisher
 # OIDC), so this path needs $NODE_AUTH_TOKEN or an existing `npm login`.
@@ -371,20 +387,6 @@ else
 	fi
 	TARGET_VERSION=$(echo "$distinct" | head -1)
 	ok "all packages at $TARGET_VERSION"
-fi
-
-# ── 4. npm auth (skipped for dry-run, skipped in CI) ─────────────────
-# In CI the publish runs under a Trusted Publisher OIDC token, which has no
-# user identity — `npm whoami` returns empty even though publishing works.
-# So the check is local-only: a dev who forgot `npm login` gets a fast fail
-# instead of a half-completed publish.
-if [ "$DRY_RUN" -eq 0 ] && [ -z "${CI:-}" ]; then
-	section "npm auth"
-	if ! WHO=$(npm whoami 2>/dev/null); then
-		echo "  ${C_RED}✗${C_OFF} not logged in — run: ${C_BOLD}npm login${C_OFF}"
-		exit 1
-	fi
-	ok "logged in as $WHO"
 fi
 
 # ── 5. Publish order ─────────────────────────────────────────────────
