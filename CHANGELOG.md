@@ -10,6 +10,14 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.57] — 2026-12-15
+
+`cli-v0.2.57`. The `admin` and `metadata` system modules are unchanged.
+
+### Added
+
+- **Date range params:** a `date` / `datetime` param with `params.range: true` (`range=true presets=[...]` in an action's `params:` block) holds one period `{ from, to }` with preset spans. `module pack`, `validate` and `install` refuse `range` on any other type, an unknown span, a bound naming another param, and `@period.from` / `@period.to` on a param that is not a range. A stored-procedure argument `{period}_from` / `{period}_to` takes that end of the report's period.
+
 ## [0.2.56] — 2026-12-13
 
 `cli-v0.2.56`. The `admin` system module is **1.43.0** (was 1.42.0); `metadata` is unchanged at 1.22.0.
