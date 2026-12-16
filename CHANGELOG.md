@@ -10,6 +10,27 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.58] — 2026-12-16
+
+`cli-v0.2.58`. The `admin` system module is 1.45.1; `metadata` is unchanged.
+
+### Added
+
+- **Module tests, `react` step:** `{ "react": "<reaction code>", "entity": "<entity>", "values": { … } }` runs an entity's field-change
+  reaction as the form does and writes nothing. The `message` expectation checks the `info()` / `warn()` messages that `react` and `action`
+  steps returned (`level`, `contains` / `matches`, `count`; `0` for none). A reaction that raises `error()` fails the step with
+  `REACTION_ERROR`; a failed action run is `ACTION_FAILED`, and the messages of the runs that finished stay. `module validate` checks the
+  step's entity and columns. A message regex has a 2 second limit.
+- **Translated names:** `module pack` and `validate` refuse a print template or Excel export template without a title, and a card section
+  tab without a heading, in a declared language. A stored procedure with a `description` needs `storedProcedures.<code>.label` per language,
+  and an exported module keeps it. Export template names are translated per culture (admin 1.45.0).
+- **Stale translation keys warn:** install warns about a translation key naming a view, folder, menu, action, report, setting, print/export
+  template or procedure the module does not declare.
+
+### Fixed
+
+- Deleting an entity removes its export templates and their translations (admin 1.45.1).
+
 ## [0.2.57] — 2026-12-15
 
 `cli-v0.2.57`. The `admin` and `metadata` system modules are unchanged.
