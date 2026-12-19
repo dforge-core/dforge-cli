@@ -10,6 +10,18 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.59] — 2026-12-19
+
+`cli-v0.2.59`. The `admin` system module is unchanged (1.45.1); `metadata` is 1.23.0.
+
+### Added
+
+- **Entity aliases:** `aliasOf` in an entity file gives one table another code, narrowed by an equality `filter` with its own `defaults`
+  and `numberSequence`. `module pack`, `validate` and `install` refuse `fields` or `views` on an alias, an alias of an alias, a missing base,
+  and a missing or non-column `filter` (#1934).
+- **Dropdown `params.path`:** a dropdown shows as a path of steps on the card and in grids; pack and install refuse a malformed path (#1941).
+- **Card layouts:** a field's `hideLabel`, and a set tab's `hideTitle` (on by default) with the row count on the tab (#1941).
+
 ## [0.2.58] — 2026-12-16
 
 `cli-v0.2.58`. The `admin` system module is 1.45.1; `metadata` is unchanged.
