@@ -10,6 +10,31 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.60] — 2026-12-20
+
+`cli-v0.2.60`. The `admin` system module is 1.46.0 (`folder.is_personal`); `metadata` is unchanged (1.23.0).
+
+### Added
+
+- **Personal folders:** `"personal": true` on a folder in `ui/folders.json` lists it in the My Work space instead of the folder tree.
+  `validate`, `pack` and `install` refuse one that lists no entities, or an entity whose `rowFilter` does not require `isCurrentUser`.
+- **`folder:<code>` role rights:** a role opens a folder of its own module with `"folder:<code>": "E"` in `security/roles.json`
+  (the module code for the root, `<module>_<child>` below it). A key that names no folder, or carries another right, is refused.
+- **Views of one record:** `viewConfig.singleRecord` opens the row as its card when the reader's view holds exactly one.
+- **Insert defaults from a folder's row filter:** `data.insert` fills the column an `isCurrentUser` condition compares, so a record created in
+  a personal folder is the reader's.
+
+### Changed
+
+- **`members` is now `grantedTo`:** `"members": "*"` on a role is written `"grantedTo": "everyone"`; the old name is refused, as is a role granted
+  to everyone with no `folder:` key. The `roles` map on a folder in `ui/folders.json` is refused, with the `folder:` key to write instead.
+- Studio import, fork and publish carry `grantedTo`, `personal` and folder rights (`studio` module 0.1.3).
+
+### Fixed
+
+- The post-install scan for broken filters no longer reports a row filter through a reference (`employee.user_id`) as removed, which would
+  have offered `module.dropBrokenFilters` for a good filter.
+
 ## [0.2.59] — 2026-12-19
 
 `cli-v0.2.59`. The `admin` system module is unchanged (1.45.1); `metadata` is 1.23.0.
