@@ -10,7 +10,24 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
-## [0.2.60] — 2026-12-20
+## [0.2.61] — 2026-12-22
+
+`cli-v0.2.61`. The `admin` system module is 1.48.0 (`webhook_subscription.declared_by_package`, unique entity name per schema); `metadata` is unchanged (1.23.0).
+
+### Changed
+
+- **Webhooks:** `validate`, `pack` and `install` refuse a `logic/webhooks.json` with an unknown `event`, an entity that is not defined, a `condition`
+  that does not parse or names a missing column, or a repeated `code`.
+- **Ref params:** `[col] = params[x]`, where `x` is a ref param, is refused; it wrote the whole picked record and failed when the action ran.
+- **Charts:** `validate` and `pack` warn about a `seriesCol` the chart does not draw.
+
+### Fixed
+
+- **Upgrade:** a webhook the new version no longer declares is deleted, so it stops sending.
+- **Upgrade:** a report stored procedure whose return type changed installs.
+- **DSL `insert()`:** a column defaulting to a `lookup` setting binds the setting's text key to a whole-number column.
+
+ — 2026-12-20
 
 `cli-v0.2.60`. The `admin` system module is 1.46.0 (`folder.is_personal`); `metadata` is unchanged (1.23.0).
 
