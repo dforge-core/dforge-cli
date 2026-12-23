@@ -10,6 +10,14 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.63] — 2026-12-23
+
+`cli-v0.2.63`. The `admin` and `metadata` system modules are unchanged.
+
+### Fixed
+
+- **`module validate` / `pack`:** no warning about a missing `S` on a lookup's target when the entity views bound by the role's folders show the column read-only or hide it.
+
 ## [0.2.62] — 2026-12-23
 
 `cli-v0.2.62`. The `admin` system module is 1.48.1 (`audit.log_change()`); `metadata` is unchanged (1.23.0).
