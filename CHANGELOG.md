@@ -10,6 +10,15 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.62] — 2026-12-23
+
+`cli-v0.2.62`. The `admin` system module is 1.48.1 (`audit.log_change()`); `metadata` is unchanged (1.23.0).
+
+### Fixed
+
+- **Audit:** lines removed by `onDelete: cascade` and links cleared by `onDelete: setNull` are logged with the delete.
+- **Register reports:** `visible: false` in `columnsDef` hides the column.
+
 ## [0.2.61] — 2026-12-22
 
 `cli-v0.2.61`. The `admin` system module is 1.48.0 (`webhook_subscription.declared_by_package`, unique entity name per schema); `metadata` is unchanged (1.23.0).
