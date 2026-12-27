@@ -10,6 +10,22 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.65] — 2026-12-27
+
+`cli-v0.2.65`. The `admin` and `metadata` system modules are unchanged.
+
+### Added
+
+- **`tests/test.json`:** `module test` and `module validate` read a module's fixtures, each with `demoData` and `users` (a user's `roles` and
+  an optional `folder`). The fixtures are not applied yet. A file holding what the runner does not read (a fixture's `settings`, `data`,
+  `extends`, `generate` or `clock`, or `smoke` / `upgrade`), a name that is not lower case, or `admin` as a fixture user stops `module test`
+  with exit 2. `module validate` reports the same, and a role that neither the module nor a dependency declares.
+
+### Fixed
+
+- **`module test`:** formula columns can be checked and used. A `record` check, `"$name.column"`, a step's `$as` and a `ref` parameter read
+  them. A formula the server cannot compute fails the test with its warning instead of reading empty.
+
 ## [0.2.64] — 2026-12-27
 
 `cli-v0.2.64`. The `admin` and `metadata` system modules are unchanged.
