@@ -10,6 +10,23 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.64] — 2026-12-27
+
+`cli-v0.2.64`. The `admin` and `metadata` system modules are unchanged.
+
+### Changed
+
+- **`exit()` levels:** `validate`, `pack` and `install` refuse a level written in the call that is not `info`, `success`, `warning`, `danger` or one
+  of the new spellings `warn`, `error` and `err`. A level held in a variable is not checked.
+- **`module validate`:** checks an action step's `params` in module tests against the action's `params:`, and reports a `"$name"` that no earlier
+  step or `given` block named. A `ref` parameter given a record of another entity is an error.
+
+### Fixed
+
+- **`module test`:** an action with a `ref` parameter can be tested. The parameter takes a record (`"$d"`, `{ "driver": { "name": "Anna" } }`) or
+  its key (`"$d.driver_id"`, `7`), and the action gets the whole record, as from its dialog. `null` or an empty key column leaves it empty.
+- **`module validate`:** a package that does not load is reported as a validation failure, not with a stack trace.
+
 ## [0.2.63] — 2026-12-23
 
 `cli-v0.2.63`. The `admin` and `metadata` system modules are unchanged.
