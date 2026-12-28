@@ -10,6 +10,19 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.66] — 2026-12-28
+
+`cli-v0.2.66`. The `admin` and `metadata` system modules are unchanged.
+
+### Added
+
+- **`module test` runs tests as fixture users** (core #1980). The fixtures of `tests/test.json` are now applied: each is a template of
+  its own, with its users and their roles. A suite starts from the fixture its `"fixture"` names (else `default`), a test's `"as"` runs
+  its steps and checks as that user, and the new `can` expectation checks a user's right on an entity, action or report. `module validate`
+  checks the fixture, the user and what `can` names. `sql` in `expect` is refused on a test with `"as"`, since it reads as the admin.
+- **`"$name.column"` in `equals` and `contains`** (core #1981), on `record` and on the checks over rows. An expected text that starts
+  with `$` is now read as a reference: write `$$` for the text itself.
+
 ## [0.2.65] — 2026-12-27
 
 `cli-v0.2.65`. The `admin` and `metadata` system modules are unchanged.
