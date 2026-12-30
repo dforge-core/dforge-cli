@@ -10,6 +10,30 @@ release corresponds to a `cli-vX.Y.Z` tag in that repo. Because `pack`, `validat
 and `install` share the platform's module loader/installer, most CLI behaviour
 changes ride along with the shared services — noted below per release.
 
+## [0.2.67] — 2026-12-30
+
+`cli-v0.2.67`. The `admin` system module is 1.48.3; `metadata` is unchanged.
+
+### Added
+
+- **`module test` runs several users' steps at once** (core #1985). A `parallel` step sends the calls together, each as its own
+  fixture user, and its `parallel` expectation counts the calls that succeeded and were refused. A deadlock, a database failure, an
+  action that did not run, or calls that ran one after another fail the test. `"lockWait": true` also asks to have seen one call wait
+  for another's lock, which needs a server with this change. A test's `"repeat"` runs it several times, each in a fresh workspace.
+- **Demo data can carry pictures and files.** A demo row fills an `image` or `file` column with `{ "$file": "laptop.jpg" }` from
+  `demo-data/files/`. `module validate`, `pack` and `install` refuse a file the package does not have or the column does not accept.
+- **Gallery views are checked.** `validate`, `pack` and `install` refuse a `titleField`, `subtitleField`, `imageField`, `imageStyle`
+  or `badgeFields` that the view or the entity cannot show.
+
+### Changed
+
+- **`module test` refuses `"as"` on a step outside `parallel`.** It was ignored, and the step ran as the test's user.
+- **A local install keeps `last_updated` / `last_updated_by` right with database triggers**, on every change to a record.
+
+### Fixed
+
+- **A local install stores a module's files where the API serves them from**: the root the tenant's storage config names.
+
 ## [0.2.66] — 2026-12-28
 
 `cli-v0.2.66`. The `admin` and `metadata` system modules are unchanged.
